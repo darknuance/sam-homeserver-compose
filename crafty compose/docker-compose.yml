@@ -1,0 +1,17 @@
+services:
+    crafty:
+        container_name: crafty_container
+        image: registry.gitlab.com/crafty-controller/crafty-4:latest
+        restart: always
+        environment:
+            - TZ=Europe/Madrid
+        ports:
+            - "8443:8443" # HTTPS
+            - "19132:19132/udp" # BEDROCK
+            - "25500-25600:25500-25600" # MC SERV PORT RANGE
+        volumes:
+            - /home/sam/crafty/backups:/crafty/backups
+            - /home/sam/crafty/logs:/crafty/logs
+            - /home/sam/crafty/servers:/crafty/servers
+            - /home/sam/crafty/config:/crafty/app/config
+            - /home/sam/crafty/import:/crafty/import

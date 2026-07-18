@@ -1,0 +1,22 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    # optional - specify the uid and gid you would like Jellyfin to use instead of root
+    user: 1000:1000
+    network_mode: host
+    volumes:
+      - /home/sam/jellyfin/config:/config
+      - /home/sam/jellyfin/cache:/cache
+      - /mnt/usb/server/jellyfin/movies:/movies:ro
+      - /mnt/usb/server/jellyfin/shows:/shows:ro
+    restart: 'unless-stopped'
+    # optional - alternative address used for autodiscovery
+    environment:
+      - JELLYFIN_PublishedServerUrl=192.168.1.67
+    # attempt to get iGPU accelerated transcoding
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    group_add:
+      - "992" # verify this ID with: getent group render | cut -d: -f3
+      - "44"  # video (if the command returned 44)
